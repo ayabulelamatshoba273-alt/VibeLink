@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="VibeLink — discover ideas, share links, and connect with creative people." />
+    <title>VibeLink</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="VibeLink home">
+          <span class="brand-mark"><span></span><span></span></span>
+          <span>VibeLink</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+          <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span><span>Discover</span></button>
+          <button class="nav-item" data-view="notifications"><span class="nav-icon">♢</span><span>Notifications</span><b class="nav-badge">3</b></button>
+          <button class="nav-item" data-view="messages"><span class="nav-icon">◯</span><span>Messages</span></button>
+          <button class="nav-item" data-view="bookmarks"><span class="nav-icon">☆</span><span>Bookmarks</span></button>
+        </nav>
+
+        <button class="create-button" id="createPostButton"><span>＋</span> Create</button>
+
+        <div class="sidebar-profile">
+          <div class="avatar avatar-photo" aria-label="Profile image">AM</div>
+          <div>
+            <strong>Alex Morgan</strong>
+            <span>@alexmorgan</span>
+          </div>
+          <button class="icon-button" aria-label="Profile menu">•••</button>
+        </div>
+      </aside>
+
+      <main class="feed">
+        <header class="topbar">
+          <h1 id="viewTitle">Home</h1>
+          <label class="search">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search VibeLink" autocomplete="off" />
+            <kbd>⌘ K</kbd>
+          </label>
+        </header>
+
+        <section class="composer" id="composer">
+          <div class="avatar avatar-photo">AM</div>
+          <textarea id="postText" rows="2" maxlength="280" placeholder="Share something inspiring..."></textarea>
+          <button class="composer-submit" id="publishPost" disabled>Post</button>
+        </section>
+
+        <div class="feed-filter">
+          <button class="filter active" data-filter="for-you">For you</button>
+          <button class="filter" data-filter="following">Following</button>
+        </div>
+
+        <section class="post-list" id="postList" aria-live="polite"></section>
+      </main>
+
+      <aside class="right-panel">
+        <section class="panel-card">
+          <div class="panel-heading">
+            <h2>Trending</h2>
+            <button class="text-button" data-view="discover">See all</button>
+          </div>
+          <div id="trendingList" class="trending-list"></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-heading">
+            <h2>People to follow</h2>
+          </div>
+          <div id="suggestedList" class="suggested-list"></div>
+        </section>
+
+        <footer>
+          <a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Help</a>
+          <span>© 2026 VibeLink</span>
+        </footer>
+      </aside>
+    </div>
+
+    <dialog id="postDialog">
+      <form method="dialog" class="dialog-card">
+        <header>
+          <h2>Create a post</h2>
+          <button value="cancel" class="icon-button" aria-label="Close">×</button>
+        </header>
+        <div class="dialog-body">
+          <textarea id="dialogPostText" maxlength="280" placeholder="What's on your mind?"></textarea>
+          <div class="dialog-footer">
+            <span id="characterCount">0 / 280</span>
+            <button id="dialogPublish" value="default" class="create-button" disabled>Publish</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
