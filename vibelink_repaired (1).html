@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibelink — Gaming Community</title>
+<style>
+:root{color-scheme:dark;--bg:#121212;--panel:#191b20;--panel2:#20232a;--line:#30343d;--grey:#9ca3af;--blue:#0b2d6b;--bright:#2878ff;--text:#f3f4f6;--muted:#a7adba;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr) 285px;max-width:1440px;margin:auto}
+.sidebar,.rightbar{padding:24px 18px;border-color:var(--line)}.sidebar{border-right:1px solid var(--line);position:sticky;top:0;height:100vh}.rightbar{border-left:1px solid var(--line);position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:900;letter-spacing:-1px;margin:4px 8px 34px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#aeb5c0,#777f8d 48%,#0b2d6b 49%,#2878ff);display:grid;place-items:center;color:white;font-weight:1000;font-style:italic}
+.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:13px 14px;border-radius:12px;display:flex;gap:13px;align-items:center}.nav button.active,.nav button:hover{background:#202a3b;color:white}.nav .ico{width:20px;text-align:center;font-size:18px}.small-title{color:#777f8d;font-size:11px;font-weight:800;letter-spacing:1.5px;margin:28px 12px 12px}.room-link{padding:9px 10px;display:flex;align-items:center;gap:10px;color:#c8ccd4;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:#2878ff;box-shadow:0 0 12px #2878ff}
+.profile-mini{position:absolute;bottom:20px;left:18px;right:18px;border-top:1px solid var(--line);padding-top:18px;display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#66758e,#0b2d6b);font-weight:800}.muted{color:var(--muted)}.profile-mini strong{display:block;font-size:13px}
+main{padding:26px clamp(18px,4vw,44px);min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.eyebrow{color:#7f9ed1;font-size:11px;font-weight:800;letter-spacing:1.6px}.page-title{font-size:29px;line-height:1.15;letter-spacing:-1px;margin:4px 0 0}.top-actions{display:flex;gap:9px}.icon-btn,.btn{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:12px;padding:10px 13px}.btn.primary{background:linear-gradient(120deg,#17428a,#2878ff);border-color:#2c6dd4;font-weight:750}.btn:hover,.icon-btn:hover{filter:brightness(1.15)}
+.search{width:100%;background:#191b20;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:white;margin-bottom:22px;outline:none}.search:focus{border-color:#2878ff}
+.tabs{display:flex;gap:9px;overflow:auto;margin-bottom:22px}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:8px 15px}.tab.active{background:#23334e;border-color:#34598d;color:#fff}
+.hero{border:1px solid #273c5e;background:radial-gradient(ellipse at 85% 15%,#17428a 0,transparent 36%),linear-gradient(125deg,#20232a,#11151d 70%);border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px;overflow:hidden}.hero h2{font-size:25px;line-height:1.15;margin:8px 0}.hero p{color:#b8c2d4;max-width:430px;margin:0 0 17px}.hero-mark{font-size:80px;opacity:.8;filter:drop-shadow(0 0 20px #2878ff);padding:0 12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0}.text-btn{background:none;border:0;color:#7eafff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}.thumb{height:145px;background:linear-gradient(145deg,#17294b,#0b2d6b 50%,#242832);display:grid;place-items:center;font-size:48px;position:relative}.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#12121280,transparent 65%)}.live{position:absolute;z-index:1;top:12px;left:12px;border-radius:5px;background:#e53e55;color:white;font-size:10px;font-weight:900;padding:4px 7px}.card-body{padding:14px}.card-title{font-weight:800;margin-bottom:5px}.card p{font-size:12px;color:var(--muted);margin:0 0 13px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.tiny{font-size:11px;color:var(--muted)}.follow{border:1px solid #31568b;background:#1b2b43;color:#dce9ff;padding:6px 10px;border-radius:9px;font-size:12px}
+.room-list{display:grid;gap:10px}.room{display:flex;align-items:center;gap:12px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.room-icon{width:45px;height:45px;border-radius:13px;background:#202d43;display:grid;place-items:center;font-size:23px}.room-info{flex:1;min-width:0}.room-info strong{display:block}.room-info span{font-size:12px;color:var(--muted)}.join{border:0;border-radius:9px;background:#213b63;color:#e5efff;padding:8px 10px;font-weight:700}
+.rightbar h3{font-size:15px;margin:8px 0 16px}.trend{padding:12px 0;border-bottom:1px solid var(--line)}.trend span{font-size:11px;color:var(--muted)}.trend strong{display:block;margin:3px 0}.creator{display:flex;gap:10px;align-items:center;margin:15px 0}.creator .avatar{width:36px;height:36px;flex-basis:36px}.creator-info{flex:1}.creator-info strong{font-size:13px;display:block}.creator-info span{font-size:11px;color:var(--muted)}
+.page{display:none}.page.active{display:block}.feed-post{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:14px}.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.post-head strong{display:block;font-size:13px}.post-head span{font-size:11px;color:var(--muted)}.post-text{margin:10px 0 14px}.post-art{height:170px;border-radius:12px;background:linear-gradient(135deg,#0b2d6b,#121212 65%,#38404d);display:grid;place-items:center;font-size:55px}.post-actions{display:flex;gap:16px;margin-top:12px}.post-actions button{background:none;border:0;color:var(--muted);padding:4px}.post-actions button.liked{color:#7eafff}
+.room-chat{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--panel)}.chat-head{padding:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.chat-messages{padding:18px;min-height:270px;display:flex;flex-direction:column;gap:14px}.message{display:flex;gap:9px;align-items:flex-start}.message .avatar{width:30px;height:30px;flex-basis:30px;font-size:11px}.bubble{background:#242832;padding:10px 12px;border-radius:0 12px 12px 12px;font-size:13px}.bubble span{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.chat-compose{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px}.chat-compose input{flex:1;min-width:0;background:#101115;border:1px solid var(--line);border-radius:10px;padding:11px;color:white}
+.profile-cover{height:145px;border-radius:18px;background:linear-gradient(120deg,#20232a,#0b2d6b,#121212);margin-bottom:-42px}.profile-panel{padding:0 20px 20px}.profile-panel .avatar{width:82px;height:82px;border:4px solid var(--bg);font-size:25px}.stats{display:flex;gap:25px;margin:20px 0}.stats strong{display:block;font-size:18px}.stats span{font-size:12px;color:var(--muted)}
+.empty{border:1px dashed #3a414e;border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+.mobile-nav{display:none}
+@media(max-width:1000px){.app{grid-template-columns:78px minmax(0,1fr)}.sidebar{padding:20px 10px}.brand{margin:4px 10px 30px}.brand-name,.nav-label,.small-title,.room-link span,.profile-mini .user-label{display:none}.nav button{justify-content:center;padding:14px 8px}.profile-mini{left:10px;right:10px;justify-content:center}.rightbar{display:none}}
+@media(max-width:620px){.app{display:block;padding-bottom:72px}.sidebar{display:none}main{padding:20px 14px}.topbar{align-items:flex-start}.page-title{font-size:25px}.hero{padding:19px}.hero h2{font-size:21px}.hero-mark{font-size:55px;padding:0}.grid{grid-template-columns:1fr}.thumb{height:170px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#17191f;border-top:1px solid var(--line);padding:8px 3px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.mobile-nav button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center}.mobile-nav button span{font-size:19px}.mobile-nav button.active{color:#7eafff}.top-actions .icon-btn{display:none}}
+
+.modal-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#191b20;border:1px solid #3b4350;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0009}
+.modal h2{margin:0 0 14px}.modal label{display:block;font-size:13px;color:#c8ccd4;margin:12px 0 6px}
+.modal input,.modal textarea{width:100%;background:#101115;border:1px solid #39404b;border-radius:10px;padding:11px;color:#fff}
+.modal textarea{min-height:100px;resize:vertical}.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.modal video{width:100%;max-height:55vh;background:#050505;border-radius:12px;margin-top:12px}
+.profile-panel .avatar{overflow:hidden}.profile-panel .avatar img{width:100%;height:100%;object-fit:cover}
+.post-media{max-width:100%;max-height:320px;border-radius:12px;margin-top:10px}
+.notice{font-size:12px;color:#a7adba;margin-top:10px}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">V</div><span class="brand-name">Vibe<span style="color:#7eafff">link</span></span></div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span><span class="nav-label">Home feed</span></button>
+    <button data-page="rooms"><span class="ico">◉</span><span class="nav-label">Vibe Rooms</span></button>
+    <button data-page="discover"><span class="ico">⌕</span><span class="nav-label">Discover</span></button>
+    <button data-page="live"><span class="ico">▣</span><span class="nav-label">Go Live</span></button>
+    <button data-page="profile"><span class="ico">♙</span><span class="nav-label">My Profile</span></button>
+  </nav>
+  <div class="small-title">YOUR COMMUNITIES</div>
+  <div class="room-link"><i class="dot"></i><span>FC Mobile Squad</span></div>
+  <div class="room-link"><i class="dot" style="background:#8b5cf6"></i><span>Gaming Talk</span></div>
+  <div class="room-link"><i class="dot" style="background:#22c55e"></i><span>Chill Vibes</span></div>
+  <div class="profile-mini"><div class="avatar">A</div><div class="user-label"><strong>Ayabulela</strong><span class="muted" style="font-size:11px">@AyaVibes</span></div></div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eyebrow">WATCH · CONNECT · VIBE</div><h1 class="page-title" id="pageTitle">Your gaming universe</h1></div><div class="top-actions"><button class="icon-btn" aria-label="Notifications" id="notifications">♧</button><button class="btn primary" id="createPost">＋ Create</button></div></header>
+  <input class="search" id="search" placeholder="Search creators, games, rooms..." aria-label="Search Vibelink">
+  <section class="page active" id="page-home">
+    <div class="hero"><div><div class="eyebrow">YOUR PEOPLE. YOUR GAMES.</div><h2>Don't just watch.<br>Be part of the vibe.</h2><p>Find your gaming people, join conversations, and connect with creators who get you.</p><button class="btn primary" data-go="rooms">Explore Vibe Rooms ↗</button></div><div class="hero-mark">◈</div></div>
+    <div class="tabs"><button class="tab active" data-filter="For You">For You</button><button class="tab" data-filter="Gaming">Gaming</button><button class="tab" data-filter="Creators">Creators</button><button class="tab" data-filter="Live">Live now</button></div>
+    <div class="section-head"><h2>Trending in your world</h2><button class="text-btn" data-go="discover">See all</button></div>
+    <div class="grid" id="trending">
+      <article class="card" data-tags="Gaming Live"><div class="thumb">🎮<span class="live">● LIVE</span></div><div class="card-body"><div class="card-title">FC Mobile: Road to Glory</div><p>Ranked matches, tactics and community challenges.</p><div class="card-foot"><span class="tiny">◉ 1.2k watching</span><button class="follow">Follow</button></div></div></article>
+      <article class="card" data-tags="Gaming Creators"><div class="thumb">⚔️</div><div class="card-body"><div class="card-title">The Gaming Lab</div><p>Tips, funny clips and honest game reviews.</p><div class="card-foot"><span class="tiny">◉ 8.4k followers</span><button class="follow">Follow</button></div></div></article>
+    </div>
+    <div class="section-head"><h2>Fresh from the community</h2><button class="text-btn" data-go="rooms">Join a room</button></div>
+    <article class="feed-post"><div class="post-head"><div class="avatar">K</div><div><strong>KaiZen <span style="color:#7eafff">✓</span></strong><span>FC Mobile Squad · 12 min ago</span></div></div><div class="post-text">What formation are you all using this season? 👀 Drop your best tactics — let's help each other level up.</div><div class="post-art">⚽ 🎮</div><div class="post-actions"><button class="like-btn">♡ <span>42</span></button><button data-go="rooms">▢ 18 replies</button><button class="share-btn">↗ Share</button></div></article>
+  </section>
+  <section class="page" id="page-rooms">
+    <div class="hero"><div><div class="eyebrow">MEET YOUR PEOPLE</div><h2>Every game has a community.</h2><p>Join a room to talk tactics, react to creators, and find players who match your vibe.</p><button class="btn primary" id="newRoom">＋ Start a room</button></div><div class="hero-mark">◉</div></div>
+    <div class="section-head"><h2>Popular Vibe Rooms</h2><span class="tiny">Live community spaces</span></div>
+    <div class="room-list" id="roomList">
+      <div class="room"><div class="room-icon">⚽</div><div class="room-info"><strong>FC Mobile Squad</strong><span>● 264 online · Tactics, matches & squad builds</span></div><button class="join" data-room="FC Mobile Squad">Join</button></div>
+      <div class="room"><div class="room-icon">🎮</div><div class="room-info"><strong>Gaming Talk</strong><span>● 182 online · What's worth playing?</span></div><button class="join" data-room="Gaming Talk">Join</button></div>
+      <div class="room"><div class="room-icon">🎙️</div><div class="room-info"><strong>Creator Hangout</strong><span>● 97 online · Creators & fans connect</span></div><button class="join" data-room="Creator Hangout">Join</button></div>
+      <div class="room"><div class="room-icon">🌙</div><div class="room-info"><strong>Chill Vibes</strong><span>● 61 online · Relax, chat, make friends</span></div><button class="join" data-room="Chill Vibes">Join</button></div>
+    </div>
+    <div class="section-head"><h2 id="chatTitle">Room preview</h2><span class="tiny">Demo conversation</span></div>
+    <div class="room-chat"><div class="chat-head"><div class="room-icon">🎮</div><div><strong id="chatRoomName">Gaming Talk</strong><div class="tiny">A place to talk games</div></div><span class="dot" style="margin-left:auto"></span></div><div class="chat-messages" id="messages"><div class="message"><div class="avatar">K</div><div class="bubble"><span>KaiZen · 2 min ago</span>Anyone tried the new update yet?</div></div><div class="message"><div class="avatar">M</div><div class="bubble"><span>Mika · 1 min ago</span>The gameplay feels smoother to me 🎮</div></div></div><form class="chat-compose" id="chatForm"><input id="chatInput" placeholder="Write a message..." autocomplete="off"><button class="btn primary">Send</button></form></div>
+  </section>
+  <section class="page" id="page-discover">
+    <div class="section-head"><h2>Discover creators</h2><span class="tiny">Find your next favourite</span></div>
+    <div class="grid">
+      <article class="card"><div class="thumb">👾</div><div class="card-body"><div class="card-title">ZenoGaming ✓</div><p>FC Mobile · Ranked challenges</p><div class="card-foot"><span class="tiny">12.5k followers</span><button class="follow">Follow</button></div></div></article>
+      <article class="card"><div class="thumb">🕹️</div><div class="card-body"><div class="card-title">PixelPilot</div><p>Indie games · Reviews</p><div class="card-foot"><span class="tiny">8.4k followers</span><button class="follow">Follow</button></div></div></article>
+      <article class="card"><div class="thumb">🏆</div><div class="card-body"><div class="card-title">KaiZen ✓</div><p>Competitive gaming · Live chats</p><div class="card-foot"><span class="tiny">24k followers</span><button class="follow">Follow</button></div></div></article>
+      <article class="card"><div class="thumb">🎧</div><div class="card-body"><div class="card-title">MikaPlays</div><p>Co-op games · Community nights</p><div class="card-foot"><span class="tiny">6.2k followers</span><button class="follow">Follow</button></div></div></article>
+    </div>
+  </section>
+  <section class="page" id="page-live">
+    <div class="hero"><div><div class="eyebrow">YOUR COMMUNITY IS WAITING</div><h2>Ready to go live?</h2><p>Start a live session idea and invite your community. Live video broadcasting is not connected in this prototype yet.</p><button class="btn primary" id="goLive">＋ Create live session</button></div><div class="hero-mark">▣</div></div>
+    <div class="empty"><div style="font-size:42px;margin-bottom:10px">🎙️</div><strong>Your next Stream Call starts here</strong><p>First, test your idea with a room discussion. Real voice/video streaming will need a backend service.</p></div>
+  </section>
+  <section class="page" id="page-profile">
+    <div class="profile-cover"></div><div class="profile-panel"><div class="avatar">A</div><h2 style="margin:10px 0 0">Ayabulela 👑</h2><p class="muted" style="margin:0">@AyaVibes · Gaming enthusiast</p><p>Here for good games, great creators, and better conversations. 🎮</p><button class="btn" id="editProfile">Edit profile</button><div class="stats"><div><strong>12</strong><span>Posts</span></div><div><strong>245</strong><span>Followers</span></div><div><strong>78</strong><span>Following</span></div></div><div class="section-head"><h2>Your posts</h2></div><div class="empty">Your posts will appear here as you share them.</div></div>
+  </section>
+</main>
+<aside class="rightbar">
+  <h3>Trending topics</h3><div class="trend"><span>GAMING · TRENDING</span><strong>#FCMobile</strong><span>1.8k posts this week</span></div><div class="trend"><span>COMMUNITY</span><strong>#FindYourSquad</strong><span>940 posts this week</span></div><div class="trend"><span>CREATORS</span><strong>#CreatorTalk</strong><span>620 posts this week</span></div>
+  <h3 style="margin-top:30px">Creators to follow</h3>
+  <div class="creator"><div class="avatar">Z</div><div class="creator-info"><strong>ZenoGaming ✓</strong><span>FC Mobile creator</span></div><button class="follow">Follow</button></div>
+  <div class="creator"><div class="avatar">K</div><div class="creator-info"><strong>KaiZen ✓</strong><span>Gaming & live chats</span></div><button class="follow">Follow</button></div>
+  <div class="creator"><div class="avatar">M</div><div class="creator-info"><strong>MikaPlays</strong><span>Co-op gaming</span></div><button class="follow">Follow</button></div>
+  <div class="empty" style="margin-top:30px;text-align:left"><strong>✨ Built around connection</strong><p style="font-size:12px;margin-bottom:0">Vibelink is where watching turns into belonging.</p></div>
+</aside>
+</div>
+<nav class="mobile-nav">
+  <button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="rooms"><span>◉</span>Rooms</button><button data-page="discover"><span>⌕</span>Discover</button><button data-page="live"><span>▣</span>Go Live</button><button data-page="profile"><span>♙</span>Profile</button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h2 id="modalTitle">VibeLink</h2>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+
+(() => {
+  "use strict";
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const titles={home:"Your gaming universe",rooms:"Vibe Rooms",discover:"Discover your next vibe",live:"Go Live",profile:"Your profile"};
+  const STORE="vibelink_local_v1";
+  let state={profile:{name:"Ayabulela",handle:"AyaVibes",bio:"Here for good games, great creators, and better conversations. 🎮",avatar:""},posts:[],following:[],joined:[],messages:{},likes:[],rooms:[]};
+  let cameraStream=null;
+
+  try { const saved=JSON.parse(localStorage.getItem(STORE)||"null"); if(saved) state={...state,...saved}; } catch(e) {}
+  function save(){ try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){notify("Storage is full. Try removing a large image.");} }
+  function notify(message){ let n=$("#vlNotice"); if(!n){n=document.createElement("div");n.id="vlNotice";n.style.cssText="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;background:#23334e;color:white;padding:11px 16px;border:1px solid #45699b;border-radius:12px;max-width:90%;text-align:center;box-shadow:0 8px 30px #0008";document.body.append(n);} n.textContent=message;n.style.display="block";clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.style.display="none",2600); }
+  function showPage(name){ if(!titles[name]) return; $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name)); $$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name)); $("#pageTitle").textContent=titles[name]; window.scrollTo({top:0,behavior:"smooth"}); }
+  function openModal(title,body,actions){ $("#modalTitle").textContent=title;$("#modalBody").replaceChildren(body);$("#modalActions").replaceChildren(...actions);$("#modalBackdrop").classList.add("open"); }
+  function closeModal(){ $("#modalBackdrop").classList.remove("open"); stopCamera(); }
+  function actionButton(label,fn,primary=false){const b=document.createElement("button");b.className=primary?"btn primary":"btn";b.type="button";b.textContent=label;b.addEventListener("click",fn);return b;}
+  function field(label,value,placeholder,multiline=false){const wrap=document.createElement("div"),l=document.createElement("label"),el=document.createElement(multiline?"textarea":"input");l.textContent=label;el.value=value||"";el.placeholder=placeholder||"";wrap.append(l,el);return {wrap,el};}
+  function updateProfileView(){const panel=$(".profile-panel");if(!panel)return;const h=panel.querySelector("h2");h.textContent=state.profile.name+" 👑";const ps=panel.querySelectorAll("p");if(ps[0])ps[0].textContent="@"+state.profile.handle+" · Gaming enthusiast";if(ps[1])ps[1].textContent=state.profile.bio;const avatar=panel.querySelector(".avatar");if(state.profile.avatar){avatar.textContent="";const im=document.createElement("img");im.src=state.profile.avatar;im.alt="Profile picture";avatar.append(im);}else avatar.textContent=(state.profile.name||"A").charAt(0).toUpperCase();}
+  function renderPosts(){const panel=$("#page-profile .profile-panel");if(!panel)return;const empty=panel.querySelector(".section-head + .empty");if(empty)empty.remove();let old=$("#userPosts");if(!old){old=document.createElement("div");old.id="userPosts";panel.append(old);}old.replaceChildren();state.posts.forEach(post=>{const a=document.createElement("article");a.className="feed-post";const head=document.createElement("div");head.className="post-head";const av=document.createElement("div");av.className="avatar";av.textContent=(state.profile.name||"A")[0];const who=document.createElement("div"),strong=document.createElement("strong"),when=document.createElement("span");strong.textContent=state.profile.name;when.textContent=post.time||"Saved on this device";who.append(strong,when);head.append(av,who);const text=document.createElement("div");text.className="post-text";text.textContent=post.text;a.append(head,text);if(post.image){const im=document.createElement("img");im.className="post-media";im.src=post.image;im.alt="Post attachment";a.append(im);}old.append(a);});}
+  function renderFollowing(){ $$(".follow").forEach(b=>{const key=b.dataset.person||b.closest(".card,.creator")?.querySelector(".card-title,.creator-info strong")?.textContent?.trim()||b.closest(".card")?.querySelector(".card-title")?.textContent?.trim()||"Creator";b.dataset.person=key;const on=state.following.includes(key);b.textContent=on?"Following":"Follow";b.classList.toggle("following",on);});}
+  function renderRooms(){state.rooms.forEach(room=>{if($$(".room-info strong").some(x=>x.textContent===room))return;const r=document.createElement("div");r.className="room";r.innerHTML='<div class="room-icon">🎮</div><div class="room-info"><strong></strong><span>● Your room · Start the conversation</span></div><button class="join" type="button"></button>';r.querySelector("strong").textContent=room;r.querySelector(".join").dataset.room=room;r.querySelector(".join").textContent="Join";$("#roomList").append(r);});}
+  function renderMessages(room){$("#chatRoomName").textContent=room;$("#chatTitle").textContent=room+" conversation";$("#messages").replaceChildren();const items=state.messages[room]||[];if(!items.length){const p=document.createElement("p");p.className="muted";p.textContent="You're in "+room+". Start the conversation.";$("#messages").append(p);}items.forEach(m=>appendMessage(m.text,m.author,false));}
+  function appendMessage(text,author="You",persist=true){const m=document.createElement("div");m.className="message";const av=document.createElement("div");av.className="avatar";av.textContent=author==="You"?(state.profile.name||"A")[0]:author[0];const bubble=document.createElement("div");bubble.className="bubble";const who=document.createElement("span");who.textContent=author+" · just now";bubble.append(who,document.createTextNode(text));m.append(av,bubble);$("#messages").append(m);if(persist){const room=$("#chatRoomName").textContent;(state.messages[room]??=[]).push({text,author});save();}}
+  function editProfile(){const n=field("Display name",state.profile.name,"Your name"),u=field("Username",state.profile.handle,"Username"),bio=field("Bio",state.profile.bio,"Tell people about yourself",true),pic=field("Profile photo (optional image URL)","","https://...");const box=document.createElement("div");[n,u,bio,pic].forEach(x=>box.append(x.wrap));openModal("Edit your profile",box,[actionButton("Cancel",closeModal),actionButton("Save changes",()=>{if(!n.el.value.trim()||!u.el.value.trim()){notify("Name and username are required.");return;}state.profile={...state.profile,name:n.el.value.trim(),handle:u.el.value.trim().replace(/^@/,""),bio:bio.el.value.trim(),avatar:pic.el.value.trim()||state.profile.avatar};save();updateProfileView();closeModal();notify("Profile saved on this device.");},true)]);}
+  function createPost(){const t=field("What's happening?","","Share something with your gaming community...",true),im=field("Image URL (optional)","","Paste a public image URL");const box=document.createElement("div");box.append(t.wrap,im.wrap);openModal("Create a post",box,[actionButton("Cancel",closeModal),actionButton("Publish",()=>{if(!t.el.value.trim()){notify("Write something before publishing.");return;}state.posts.unshift({text:t.el.value.trim(),image:im.el.value.trim(),time:"Just now"});save();renderPosts();closeModal();notify("Post added to your profile on this device.");},true)]);}
+  function createRoom(){const n=field("Room name","","e.g. FC Mobile Tactics");openModal("Start a Vibe Room",n.wrap,[actionButton("Cancel",closeModal),actionButton("Create room",()=>{const name=n.el.value.trim();if(!name)return notify("Enter a room name.");if(!state.rooms.includes(name))state.rooms.push(name);save();renderRooms();closeModal();notify("Room created on this device.");},true)]);}
+  function joinRoom(name){if(!state.joined.includes(name))state.joined.push(name);save();renderMessages(name);showPage("rooms");notify("Joined "+name+" on this device.");}
+  function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}}
+  async function startCamera(video,facing="user"){if(!navigator.mediaDevices?.getUserMedia){notify("Camera needs HTTPS hosting or a supported browser.");return;}try{stopCamera();cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:true});video.srcObject=cameraStream;await video.play();}catch(e){notify(e.name==="NotAllowedError"?"Allow camera and microphone permissions in Chrome.":"Camera unavailable. Use HTTPS and check browser permissions.");}}
+  function goLive(){const title=field("Stream title","","What are you playing today?"),video=document.createElement("video");video.autoplay=true;video.playsInline=true;video.muted=true;const note=document.createElement("p");note.className="notice";note.textContent="Camera preview only. This does not broadcast to other people.";const box=document.createElement("div");box.append(title.wrap,video,note);openModal("Camera preview",box,[actionButton("Close",closeModal),actionButton("Switch camera",async()=>{const track=cameraStream?.getVideoTracks()[0],current=track?.getSettings().facingMode;await startCamera(video,current==="environment"?"user":"environment");}),actionButton("Start camera",()=>startCamera(video),true),actionButton("Save session idea",()=>{if(!title.el.value.trim())return notify("Enter a stream title.");notify("Session idea: "+title.el.value.trim());closeModal();})]);}
+  // Restore saved content and wire navigation using delegation (including newly-created controls).
+  updateProfileView();renderPosts();renderRooms();renderFollowing();
+  document.addEventListener("click",e=>{const page=e.target.closest("[data-page]");if(page){showPage(page.dataset.page);return;}const go=e.target.closest("[data-go]");if(go){showPage(go.dataset.go);return;}
+    const follow=e.target.closest(".follow");if(follow){const key=follow.dataset.person||follow.closest(".card,.creator")?.querySelector(".card-title,.creator-info strong")?.textContent?.trim()||"Creator";follow.dataset.person=key;state.following=state.following.includes(key)?state.following.filter(x=>x!==key):[...state.following,key];save();renderFollowing();return;}
+    const like=e.target.closest(".like-btn");if(like){like.classList.toggle("liked");const sp=like.querySelector("span");if(sp)sp.textContent=Number(sp.textContent)+(like.classList.contains("liked")?1:-1);like.firstChild.textContent=like.classList.contains("liked")?"♥ ":"♡ ";return;}
+    const join=e.target.closest(".join");if(join){joinRoom(join.dataset.room);return;}
+    if(e.target.closest("#createPost")){createPost();return;}if(e.target.closest("#editProfile")){editProfile();return;}if(e.target.closest("#newRoom")){createRoom();return;}if(e.target.closest("#goLive")){goLive();return;}
+    if(e.target.closest("#notifications")){notify("You're all caught up!");return;}
+    if(e.target.closest(".share-btn")){const b=e.target.closest(".share-btn");if(navigator.share)navigator.share({title:"VibeLink",url:location.href}).catch(()=>{});else notify("Use your browser menu to share this page.");}
+  });
+  $$(".tab").forEach(b=>b.addEventListener("click",()=>{$$(".tab").forEach(t=>t.classList.remove("active"));b.classList.add("active");const f=b.dataset.filter;$$('#trending .card').forEach(c=>c.style.display=(f==="For You"||c.dataset.tags.includes(f))?"":"none");}));
+  $("#chatForm").addEventListener("submit",e=>{e.preventDefault();const i=$("#chatInput"),v=i.value.trim();if(!v)return;appendMessage(v);i.value="";$("#messages").scrollTop=$("#messages").scrollHeight;});
+  $("#search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();$$(".card,.room").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?"":"none");});
+  $("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+})();
+
+</script>
+</body>
+</html>
